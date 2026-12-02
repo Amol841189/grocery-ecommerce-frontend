@@ -1,0 +1,134 @@
+.payment-page {
+  min-height: calc(100vh - 70px);
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 50px 20px;
+  background: #f7f9f8;
+}
+
+.payment-card {
+  width: 100%;
+  max-width: 520px;
+  background: #ffffff;
+  border: 1px solid #e5e9e7;
+  border-radius: 14px;
+  padding: 30px;
+  box-sizing: border-box;
+}
+
+.payment-header {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.payment-header h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: #222;
+}
+
+.payment-header p {
+  margin: 0;
+  color: #777;
+  font-size: 14px;
+}
+
+.payment-order {
+  border: 1px solid #e7ebe9;
+  border-radius: 10px;
+  padding: 18px;
+  margin-bottom: 20px;
+}
+
+.payment-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  font-size: 14px;
+}
+
+.payment-row span {
+  color: #777;
+}
+
+.payment-row strong {
+  color: #222;
+}
+
+.payment-total {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #e7ebe9;
+  margin-top: 8px;
+  padding-top: 16px;
+  font-size: 17px;
+}
+
+.payment-total strong {
+  color: #238823;
+}
+
+.payment-method {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px;
+  border: 1px solid #dfe7e2;
+  border-radius: 10px;
+  margin-bottom: 22px;
+}
+
+.payment-method-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #eef8f0;
+  border-radius: 50%;
+  font-size: 20px;
+}
+
+.payment-method strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.payment-method p {
+  margin: 0;
+  font-size: 13px;
+  color: #777;
+}
+
+.pay-now-button {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  background: #238823;
+  color: white;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pay-now-button:hover {
+  background: #1d731d;
+}
+
+.pay-now-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.back-payment-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  background: transparent;
+  border: 1px solid #d8dedb;
+  border-radius: 8px;
+  cursor: pointer;
+}

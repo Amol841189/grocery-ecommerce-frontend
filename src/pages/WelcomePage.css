@@ -1,0 +1,312 @@
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.welcome-page {
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f0fdf4, #ffffff, #dcfce7);
+    color: #183b2b;
+    font-family: inherit;
+    overflow-x: hidden;
+}
+
+/* Navbar */
+.welcome-navbar {
+    width: 100%;
+    height: 70px;
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #dcefe1;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.welcome-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #15803d;
+    font-size: 24px;
+    font-weight: 800;
+}
+
+.welcome-tagline {
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Main Layout */
+.welcome-content {
+    width: 100%;
+    max-width: 1200px;
+    min-height: calc(100vh - 110px);
+    margin: 0 auto;
+    padding: 35px 30px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 65px;
+}
+
+/* Left Section */
+.welcome-left {
+    text-align: left;
+}
+
+.welcome-badge {
+    display: inline-block;
+    padding: 8px 16px;
+    border-radius: 30px;
+    background: #dcfce7;
+    color: #15803d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.welcome-left h1 {
+    max-width: 570px;
+    margin: 22px 0 18px;
+    color: #183b2b;
+    font-size: clamp(38px, 4.5vw, 58px);
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.welcome-left h1 span {
+    display: block;
+    color: #16a34a;
+}
+
+.welcome-left p {
+    max-width: 490px;
+    color: #64748b;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Right Section */
+.welcome-right {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Login Cards */
+.login-card {
+    width: 100%;
+    padding: 23px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 12px 35px rgba(22, 101, 52, 0.09);
+    backdrop-filter: blur(14px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.login-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(22, 101, 52, 0.14);
+}
+
+/* Card Icons */
+.login-icon {
+    width: 52px;
+    height: 52px;
+    margin-bottom: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+}
+
+.customer-icon {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+.admin-icon {
+    color: #2563eb;
+    background: #dbeafe;
+}
+
+/* Card Content */
+.login-card h2 {
+    margin-bottom: 9px;
+    color: #183b2b;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.login-card p {
+    color: #64748b;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Login Buttons */
+.login-card button {
+    width: 100%;
+    min-height: 44px;
+    margin-top: 16px;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    border: none;
+    border-radius: 11px;
+    background: #16a34a;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.customer-card button:hover {
+    background: #15803d;
+}
+
+.admin-card button {
+    background: #2563eb;
+}
+
+.admin-card button:hover {
+    background: #1d4ed8;
+}
+
+/* Footer */
+.welcome-footer {
+    width: 100%;
+    padding: 12px 15px;
+    color: #94a3b8;
+    font-size: 12px;
+    text-align: center;
+}
+
+/* Smaller Laptop Screens */
+@media (max-height: 750px) and (min-width: 651px) {
+    .welcome-navbar {
+        height: 60px;
+    }
+
+    .welcome-content {
+        min-height: calc(100vh - 90px);
+        padding: 20px 30px;
+        gap: 40px;
+    }
+
+    .welcome-left h1 {
+        font-size: 42px;
+        margin: 16px 0 12px;
+    }
+
+    .welcome-left p {
+        font-size: 14px;
+    }
+
+    .welcome-right {
+        gap: 13px;
+    }
+
+    .login-card {
+        padding: 16px 20px;
+    }
+
+    .login-icon {
+        width: 42px;
+        height: 42px;
+        margin-bottom: 8px;
+    }
+
+    .login-card h2 {
+        font-size: 19px;
+    }
+
+    .login-card p {
+        font-size: 12px;
+    }
+
+    .login-card button {
+        min-height: 39px;
+        margin-top: 10px;
+        padding: 9px 12px;
+    }
+}
+
+/* Tablet and Mobile */
+@media (max-width: 650px) {
+    .welcome-navbar {
+        height: 65px;
+        padding: 0 20px;
+    }
+
+    .welcome-logo {
+        font-size: 21px;
+    }
+
+    .welcome-tagline {
+        display: none;
+    }
+
+    .welcome-content {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        gap: 30px;
+        padding: 45px 20px 25px;
+    }
+
+    .welcome-left {
+        text-align: center;
+    }
+
+    .welcome-left h1 {
+        max-width: 100%;
+        margin: 18px 0 12px;
+        font-size: clamp(32px, 8vw, 40px);
+    }
+
+    .welcome-left p {
+        max-width: 100%;
+        font-size: 14px;
+        line-height: 1.7;
+    }
+
+    .welcome-right {
+        gap: 18px;
+    }
+
+    .login-card {
+        padding: 22px;
+    }
+
+    .login-card p {
+        font-size: 13px;
+    }
+
+    .welcome-footer {
+        padding: 20px 10px;
+    }
+}
+
+/* Very Small Mobile */
+@media (max-width: 380px) {
+    .welcome-content {
+        padding: 35px 15px 20px;
+    }
+
+    .welcome-left h1 {
+        font-size: 30px;
+    }
+
+    .login-card {
+        padding: 19px;
+    }
+}

@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>ShopEase - Ecommerce</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, Arial, sans-serif;
+
+      background:
+        radial-gradient(circle at 10% 20%, rgba(120, 119, 198, 0.35), transparent 30%),
+        radial-gradient(circle at 90% 20%, rgba(56, 189, 248, 0.30), transparent 30%),
+        radial-gradient(circle at 70% 90%, rgba(236, 72, 153, 0.25), transparent 30%),
+        linear-gradient(135deg, #0f172a, #1e293b);
+
+      color: white;
+      overflow-x: hidden;
+    }
+
+    /* ================================
+       BACKGROUND BLOBS
+    ================================= */
+
+    .blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      z-index: -1;
+    }
+
+    .blob-one {
+      width: 280px;
+      height: 280px;
+      background: #6366f1;
+      top: -80px;
+      left: -80px;
+    }
+
+    .blob-two {
+      width: 350px;
+      height: 350px;
+      background: #06b6d4;
+      right: -100px;
+      top: 100px;
+    }
+
+    .blob-three {
+      width: 300px;
+      height: 300px;
+      background: #ec4899;
+      bottom: -100px;
+      left: 40%;
+    }
+
+    /* ================================
+       HEADER
+    ================================= */
+
+    header {
+      width: 100%;
+      padding: 24px 70px;
+
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: #93c5fd;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 35px;
+    }
+
+    nav a {
+      color: rgba(255, 255, 255, 0.75);
+      text-decoration: none;
+      font-size: 14px;
+      transition: 0.2s;
+    }
+
+    nav a:hover {
+      color: white;
+    }
+
+    .nav-login {
+      padding: 10px 20px;
+      border-radius: 12px;
+
+      border: 1px solid rgba(255,255,255,0.25);
+
+      background: rgba(255,255,255,0.10);
+
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+
+      color: white;
+    }
+
+    /* ================================
+       MAIN
+    ================================= */
+
+    main {
+      min-height: calc(100vh - 85px);
+
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+
+      align-items: center;
+
+      gap: 80px;
+
+      padding: 40px 9%;
+    }
+
+    /* ================================
+       HERO
+    ================================= */
+
+    .hero {
+      max-width: 650px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+
+      padding: 8px 14px;
+
+      border-radius: 30px;
+
+      background: rgba(255,255,255,0.10);
+
+      border: 1px solid rgba(255,255,255,0.20);
+
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+
+      color: #dbeafe;
+
+      font-size: 13px;
+
+      margin-bottom: 25px;
+    }
+
+    .hero h1 {
+      font-size: clamp(48px, 5vw, 76px);
+
+      line-height: 1.02;
+
+      letter-spacing: -3px;
+
+      margin-bottom: 25px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(
+        90deg,
+        #93c5fd,
+        #c4b5fd,
+        #f9a8d4
+      );
+
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      max-width: 540px;
+
+      color: rgba(255,255,255,0.65);
+
+      font-size: 17px;
+
+      line-height: 1.7;
+
+      margin-bottom: 35px;
+    }
+
+    .hero-buttons {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .primary-btn {
+      border: none;
+
+      padding: 14px 25px;
+
+      border-radius: 13px;
+
+      background: rgba(255,255,255,0.90);
+
+      color: #111827;
+
+      font-size: 14px;
+      font-weight: 700;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 10px 30px rgba(0,0,0,0.20);
+
+      transition: 0.25s;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-2px);
+
+      background: white;
+    }
+
+    .secondary-btn {
+      padding: 13px 24px;
+
+      border-radius: 13px;
+
+      border: 1px solid rgba(255,255,255,0.20);
+
+      background: rgba(255,255,255,0.08);
+
+      color: white;
+
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+
+      cursor: pointer;
+    }
+
+    /* ================================
+       GLASS LOGIN CARD
+    ================================= */
+
+    .login-card {
+      width: 100%;
+      max-width: 420px;
+
+      padding: 38px;
+
+      border-radius: 28px;
+
+      background: rgba(255,255,255,0.11);
+
+      border: 1px solid rgba(255,255,255,0.22);
+
+      box-shadow:
+        0 25px 70px rgba(0,0,0,0.35),
+        inset 0 1px 1px rgba(255,255,255,0.20);
+
+      backdrop-filter: blur(25px);
+      -webkit-backdrop-filter: blur(25px);
+    }
+
+    .login-card h2 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    .login-subtitle {
+      color: rgba(255,255,255,0.60);
+
+      font-size: 13px;
+
+      margin-bottom: 28px;
+    }
+
+    /* ================================
+       INPUT
+    ================================= */
+
+    .form-group {
+      margin-bottom: 17px;
+    }
+
+    .form-group label {
+      display: block;
+
+      font-size: 12px;
+
+      color: rgba(255,255,255,0.70);
+
+      margin-bottom: 8px;
+    }
+
+    .form-group input {
+      width: 100%;
+
+      height: 48px;
+
+      padding: 0 15px;
+
+      border-radius: 12px;
+
+      border: 1px solid rgba(255,255,255,0.18);
+
+      outline: none;
+
+      background: rgba(255,255,255,0.08);
+
+      color: white;
+
+      font-size: 14px;
+
+      backdrop-filter: blur(10px);
+    }
+
+    .form-group input::placeholder {
+      color: rgba(255,255,255,0.40);
+    }
+
+    .form-group input:focus {
+      border-color: rgba(255,255,255,0.50);
+
+      background: rgba(255,255,255,0.12);
+    }
+
+    /* ================================
+       FORGOT
+    ================================= */
+
+    .form-options {
+      display: flex;
+
+      justify-content: flex-end;
+
+      margin-bottom: 22px;
+    }
+
+    .form-options a {
+      color: #bfdbfe;
+
+      text-decoration: none;
+
+      font-size: 12px;
+    }
+
+    /* ================================
+       LOGIN BUTTON
+    ================================= */
+
+    .login-btn {
+      width: 100%;
+
+      height: 48px;
+
+      border: none;
+
+      border-radius: 12px;
+
+      background: linear-gradient(
+        135deg,
+        #ffffff,
+        #dbeafe
+      );
+
+      color: #111827;
+
+      font-size: 14px;
+
+      font-weight: 700;
+
+      cursor: pointer;
+
+      transition: 0.25s;
+    }
+
+    .login-btn:hover {
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 10px 25px rgba(255,255,255,0.15);
+    }
+
+    /* ================================
+       DIVIDER
+    ================================= */
+
+    .divider {
+      display: flex;
+
+      align-items: center;
+
+      gap: 12px;
+
+      margin: 25px 0;
+
+      color: rgba(255,255,255,0.40);
+
+      font-size: 11px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+
+      height: 1px;
+
+      flex: 1;
+
+      background: rgba(255,255,255,0.15);
+    }
+
+    /* ================================
+       SOCIAL LOGIN
+    ================================= */
+
+    .social-btn {
+      width: 100%;
+
+      height: 45px;
+
+      border-radius: 12px;
+
+      border: 1px solid rgba(255,255,255,0.18);
+
+      background: rgba(255,255,255,0.07);
+
+      color: white;
+
+      cursor: pointer;
+
+      font-size: 13px;
+
+      margin-bottom: 10px;
+
+      transition: 0.2s;
+    }
+
+    .social-btn:hover {
+      background: rgba(255,255,255,0.13);
+    }
+
+    /* ================================
+       SIGN UP
+    ================================= */
+
+    .signup {
+      text-align: center;
+
+      margin-top: 25px;
+
+      color: rgba(255,255,255,0.55);
+
+      font-size: 12px;
+    }
+
+    .signup a {
+      color: white;
+
+      font-weight: 600;
+
+      text-decoration: none;
+    }
+
+    /* ================================
+       RESPONSIVE
+    ================================= */
+
+    @media (max-width: 900px) {
+
+      header {
+        padding: 20px 25px;
+      }
+
+      nav a:not(.nav-login) {
+        display: none;
+      }
+
+      main {
+        grid-template-columns: 1fr;
+
+        padding: 50px 25px;
+
+        gap: 45px;
+      }
+
+      .hero {
+        text-align: center;
+        margin: auto;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-buttons {
+        justify-content: center;
+      }
+
+      .login-card {
+        margin: auto;
+      }
+    }
+
+    @media (max-width: 500px) {
+
+      .hero h1 {
+        font-size: 43px;
+        letter-spacing: -2px;
+      }
+
+      .hero p {
+        font-size: 14px;
+      }
+
+      .login-card {
+        padding: 25px;
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background -->
+  <div class="blob blob-one"></div>
+  <div class="blob blob-two"></div>
+  <div class="blob blob-three"></div>
+
+
+  <!-- Header -->
+  <header>
+
+    <div class="logo">
+      Shop<span>Ease</span>
+    </div>
+
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Shop</a>
+      <a href="#">Categories</a>
+      <a href="#">Deals</a>
+
+      <a href="#" class="nav-login">
+        Sign In
+      </a>
+    </nav>
+
+  </header>
+
+
+  <!-- Main -->
+  <main>
+
+    <!-- Hero -->
+    <section class="hero">
+
+      <div class="badge">
+        ✨ Your next shopping experience
+      </div>
+
+      <h1>
+        Everything you need.
+        <span>All in one place.</span>
+      </h1>
+
+      <p>
+        Discover thousands of products from your favorite
+        brands. Shop effortlessly, enjoy exclusive deals,
+        and get everything delivered to your doorstep.
+      </p>
+
+      <div class="hero-buttons">
+
+        <button class="primary-btn">
+          Start Shopping →
+        </button>
+
+        <button class="secondary-btn">
+          Explore Products
+        </button>
+
+      </div>
+
+    </section>
+
+
+    <!-- Login -->
+    <section class="login-card">
+
+      <h2>
+        Welcome back
+      </h2>
+
+      <p class="login-subtitle">
+        Sign in to continue shopping with us.
+      </p>
+
+
+      <form>
+
+        <div class="form-group">
+
+          <label>
+            Email address
+          </label>
+
+          <input
+            type="email"
+            placeholder="you@example.com"
+          />
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label>
+            Password
+          </label>
+
+          <input
+            type="password"
+            placeholder="Enter your password"
+          />
+
+        </div>
+
+
+        <div class="form-options">
+
+          <a href="#">
+            Forgot password?
+          </a>
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="login-btn"
+        >
+          Sign In
+        </button>
+
+      </form>
+
+
+      <div class="divider">
+        OR
+      </div>
+
+
+      <button class="social-btn">
+        Continue with Google
+      </button>
+
+      <button class="social-btn">
+        Continue with Apple
+      </button>
+
+
+      <div class="signup">
+
+        Don't have an account?
+
+        <a href="#">
+          Create account
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</body>
+</html>

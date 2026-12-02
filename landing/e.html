@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verve — Sign in</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+  :root{
+    --ink: #eef5ee;
+    --violet: #a9d6b8;
+    --magenta: #6fb98a;
+    --amber: #2f7d55;
+    --glass: rgba(255,255,255,0.42);
+    --glass-strong: rgba(255,255,255,0.62);
+    --glass-border: rgba(47,90,63,0.16);
+    --text-hi: #16301f;
+    --text-soft: rgba(22,48,31,0.68);
+    --text-faint: rgba(22,48,31,0.44);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html,body{
+    margin:0; padding:0; height:100%;
+    font-family:'Manrope', sans-serif;
+    color:var(--text-hi);
+    background:var(--ink);
+  }
+
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    position:relative;
+    padding:20px;
+  }
+
+  /* ---------- Background mesh ---------- */
+  .mesh{
+    position:fixed; inset:0; z-index:0;
+    background:
+      radial-gradient(ellipse 700px 600px at 12% 18%, rgba(169,214,184,0.85), transparent 60%),
+      radial-gradient(ellipse 800px 700px at 88% 12%, rgba(111,185,138,0.65), transparent 60%),
+      radial-gradient(ellipse 900px 800px at 50% 100%, rgba(212,235,203,0.65), transparent 55%),
+      linear-gradient(160deg, #f4f9f2 0%, #eaf4ea 45%, #dff0e2 100%);
+  }
+  .blob{
+    position:fixed; border-radius:50%; filter:blur(90px); z-index:0;
+    opacity:0.55;
+    animation: drift 22s ease-in-out infinite alternate;
+  }
+  .blob-a{ width:480px; height:480px; top:-140px; left:-120px; background:radial-gradient(circle, var(--violet), transparent 70%); }
+  .blob-b{ width:520px; height:520px; bottom:-180px; right:-140px; background:radial-gradient(circle, var(--magenta), transparent 70%); animation-delay:-8s; }
+  .blob-c{ width:380px; height:380px; bottom:10%; left:8%; background:radial-gradient(circle, var(--amber), transparent 70%); opacity:0.22; animation-delay:-14s; }
+
+  @keyframes drift{
+    from{ transform: translate(0,0) scale(1); }
+    to{ transform: translate(30px,-24px) scale(1.06); }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .blob{ animation:none; }
+  }
+
+  /* noise overlay for texture */
+  .grain{
+    position:fixed; inset:0; z-index:1; pointer-events:none; opacity:0.02;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* ---------- Layout shell ---------- */
+  .stage{
+    position:relative; z-index:2;
+    width:100%; max-width:1040px;
+  }
+
+  .panel{
+    display:grid;
+    grid-template-columns: 1.05fr 1fr;
+    max-height: calc(100vh - 40px);
+    background:var(--glass);
+    border:1px solid var(--glass-border);
+    border-radius:28px;
+    backdrop-filter: blur(28px) saturate(140%);
+    -webkit-backdrop-filter: blur(28px) saturate(140%);
+    box-shadow:
+      0 30px 80px -24px rgba(22,48,31,0.25),
+      inset 0 1px 0 rgba(255,255,255,0.65);
+    overflow:hidden;
+    opacity:0;
+    transform: translateY(14px);
+    animation: rise 0.7s cubic-bezier(.2,.7,.3,1) forwards;
+  }
+  @keyframes rise{ to{ opacity:1; transform:translateY(0); } }
+
+  /* ---------- Left: brand showcase ---------- */
+  .showcase{
+    position:relative;
+    padding:34px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    border-right:1px solid rgba(47,90,63,0.12);
+  }
+
+  .brand{
+    display:flex; align-items:center; gap:11px;
+  }
+  .brand-mark{
+    width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(135deg, var(--amber), var(--magenta));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-weight:600; font-size:17px; color:#f4f9f2;
+    flex-shrink:0;
+  }
+  .brand-name{ font-family:'Fraunces', serif; font-size:19px; letter-spacing:0.01em; }
+
+  .showcase-copy{ margin-top:22px; }
+  .showcase-copy h1{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(24px, 2.8vw, 32px);
+    line-height:1.14;
+    margin:0 0 12px;
+    max-width:9.4em;
+  }
+  .showcase-copy p{
+    font-size:14px; line-height:1.55; color:var(--text-soft);
+    max-width:30ch; margin:0;
+  }
+
+  .chip-row{
+    display:flex; gap:10px; flex-wrap:wrap; margin-top:20px;
+  }
+  .chip{
+    padding:7px 13px; border-radius:99px;
+    background:var(--glass-strong);
+    border:1px solid var(--glass-border);
+    font-size:12px; color:var(--text-soft);
+  }
+
+  .showcase-foot{
+    display:flex; align-items:center; gap:16px;
+    margin-top:24px;
+    padding-top:18px;
+    border-top:1px solid rgba(47,90,63,0.12);
+  }
+  .avatars{ display:flex; }
+  .avatars span{
+    width:28px; height:28px; border-radius:50%;
+    border:2px solid #eef5ee;
+    margin-left:-8px;
+    background:linear-gradient(135deg, var(--violet), var(--magenta));
+  }
+  .avatars span:first-child{ margin-left:0; }
+  .avatars span:nth-child(2){ background:linear-gradient(135deg, var(--magenta), var(--amber)); }
+  .avatars span:nth-child(3){ background:linear-gradient(135deg, var(--amber), var(--violet)); }
+  .showcase-foot small{ color:var(--text-faint); font-size:12.5px; line-height:1.5; }
+  .showcase-foot strong{ color:var(--text-hi); font-weight:600; }
+
+  /* ---------- Right: form ---------- */
+  .formside{
+    padding:34px 40px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    overflow-y:auto;
+  }
+  .formside h2{
+    font-family:'Fraunces', serif;
+    font-weight:500;
+    font-size:23px;
+    margin:0 0 5px;
+  }
+  .formside .sub{
+    color:var(--text-soft); font-size:13.5px; margin:0 0 20px;
+  }
+  .formside .sub a{ color:var(--amber); text-decoration:none; }
+  .formside .sub a:hover{ text-decoration:underline; }
+
+  .field{ margin-bottom:12px; }
+  .field label{
+    display:block; font-size:12px; color:var(--text-soft);
+    margin-bottom:6px; font-weight:600;
+  }
+  .field input{
+    width:100%;
+    padding:11px 14px;
+    border-radius:13px;
+    border:1px solid var(--glass-border);
+    background:rgba(255,255,255,0.55);
+    color:var(--text-hi);
+    font-family:'Manrope', sans-serif;
+    font-size:14.5px;
+    outline:none;
+    transition:border-color .18s ease, background .18s ease, box-shadow .18s ease;
+  }
+  .field input::placeholder{ color:var(--text-faint); }
+  .field input:focus{
+    border-color:rgba(47,125,85,0.55);
+    background:rgba(255,255,255,0.78);
+    box-shadow:0 0 0 3px rgba(47,125,85,0.16);
+  }
+  .field input:focus-visible{
+    outline: 2px solid var(--amber);
+    outline-offset: 2px;
+  }
+
+  .row-between{
+    display:flex; align-items:center; justify-content:space-between;
+    margin:2px 0 16px; font-size:13px;
+  }
+  .remember{ display:flex; align-items:center; gap:8px; color:var(--text-soft); }
+  .remember input{
+    width:15px; height:15px; accent-color:var(--amber); margin:0;
+  }
+  .row-between a{ color:var(--text-soft); text-decoration:none; }
+  .row-between a:hover{ color:var(--text-hi); }
+
+  .btn-primary{
+    width:100%; border:none; cursor:pointer;
+    padding:13px 18px; border-radius:13px;
+    font-family:'Manrope', sans-serif; font-weight:700; font-size:14.5px;
+    color:#f4f9f2;
+    background:linear-gradient(120deg, var(--amber), var(--magenta));
+    box-shadow:0 10px 26px -8px rgba(47,125,85,0.45);
+    transition:transform .15s ease, box-shadow .15s ease, filter .15s ease;
+  }
+  .btn-primary:hover{ filter:brightness(1.06); transform:translateY(-1px); box-shadow:0 14px 30px -8px rgba(47,125,85,0.55); }
+  .btn-primary:active{ transform:translateY(0); }
+  .btn-primary:focus-visible{ outline:2px solid var(--text-hi); outline-offset:3px; }
+
+  .divider{
+    display:flex; align-items:center; gap:12px;
+    margin:16px 0; color:var(--text-faint); font-size:12.5px;
+  }
+  .divider::before, .divider::after{
+    content:""; flex:1; height:1px; background:rgba(47,90,63,0.16);
+  }
+
+  .oauth{ display:flex; gap:12px; }
+  .btn-ghost{
+    flex:1; display:flex; align-items:center; justify-content:center; gap:9px;
+    padding:11px 12px; border-radius:12px;
+    background:rgba(255,255,255,0.45);
+    border:1px solid var(--glass-border);
+    color:var(--text-hi); font-size:13.5px; font-weight:600;
+    cursor:pointer;
+    text-decoration:none;
+    transition:background .15s ease, border-color .15s ease;
+  }
+  .btn-ghost:hover{ background:rgba(255,255,255,0.7); border-color:rgba(47,90,63,0.3); }
+  .btn-ghost svg{ width:16px; height:16px; }
+
+  .switch{
+    text-align:center; margin-top:18px; font-size:13.5px; color:var(--text-soft);
+  }
+  .switch a{ color:var(--amber); font-weight:600; text-decoration:none; }
+  .switch a:hover{ text-decoration:underline; }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px){
+    .panel{ grid-template-columns: 1fr; max-height: calc(100vh - 24px); overflow-y:auto; }
+    .showcase{
+      border-right:none; border-bottom:1px solid rgba(47,90,63,0.12);
+      padding:26px 26px 20px;
+    }
+    .showcase-foot{ margin-top:18px; }
+    .formside{ padding:24px 26px 30px; overflow-y:visible; }
+    .showcase-copy{ margin-top:16px; }
+  }
+
+  @media (max-width: 420px){
+    .oauth{ flex-direction:column; }
+    body{ padding:10px; }
+    .panel{ max-height: calc(100vh - 20px); }
+  }
+</style>
+</head>
+<body>
+
+  <div class="mesh"></div>
+  <div class="blob blob-a"></div>
+  <div class="blob blob-b"></div>
+  <div class="blob blob-c"></div>
+  <div class="grain"></div>
+
+  <main class="stage">
+    <div class="panel">
+
+      <!-- Left: brand / showcase -->
+      <section class="showcase">
+        <div class="brand">
+          <div class="brand-mark">V</div>
+          <div class="brand-name">Verve</div>
+        </div>
+
+        <div class="showcase-copy">
+          <h1>Wear the moment, not the trend.</h1>
+          <p>Independent labels, small-batch drops, and pieces picked by people who actually wear them.</p>
+
+          <div class="chip-row">
+            <span class="chip">New arrivals weekly</span>
+            <span class="chip">Free returns</span>
+            <span class="chip">Made-to-order</span>
+          </div>
+        </div>
+
+        <div class="showcase-foot">
+          <div class="avatars">
+            <span></span><span></span><span></span>
+          </div>
+          <small><strong>12,400+</strong> shoppers found their fit this month</small>
+        </div>
+      </section>
+
+      <!-- Right: sign in form -->
+      <section class="formside">
+        <h2>Sign in to Verve</h2>
+        <p class="sub">New here? <a href="#">Create an account</a></p>
+
+        <form onsubmit="return false;">
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required>
+          </div>
+
+          <div class="row-between">
+            <label class="remember">
+              <input type="checkbox">
+              Keep me signed in
+            </label>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-primary">Sign in</button>
+
+          <div class="divider">or continue with</div>
+
+          <div class="oauth">
+            <a href="#" class="btn-ghost" aria-label="Continue with Google">
+              <svg viewBox="0 0 24 24" fill="none"><path d="M22 12.2c0-.7-.06-1.4-.18-2H12v3.8h5.6a4.8 4.8 0 0 1-2.08 3.15v2.6h3.36c1.97-1.8 3.12-4.47 3.12-7.55z" fill="#F5A65B"/><path d="M12 22c2.8 0 5.16-.92 6.88-2.5l-3.36-2.6c-.93.63-2.13 1-3.52 1-2.7 0-4.99-1.83-5.8-4.3H2.72v2.7A10 10 0 0 0 12 22z" fill="#fbf9f7"/><path d="M6.2 13.6a6 6 0 0 1 0-3.2v-2.7H2.72a10 10 0 0 0 0 8.6l3.48-2.7z" fill="#C6407A"/><path d="M12 6.5c1.52 0 2.88.52 3.95 1.55l2.96-2.96C17.15 3.4 14.8 2.5 12 2.5A10 10 0 0 0 2.72 7.7l3.48 2.7c.81-2.47 3.1-4.3 5.8-4.3z" fill="#5B2A86"/></svg>
+              Google
+            </a>
+            <a href="#" class="btn-ghost" aria-label="Continue with Apple">
+              <svg viewBox="0 0 24 24" fill="#16301f"><path d="M16.36 1.5c.1 1.1-.32 2.17-1 2.98-.7.83-1.85 1.47-2.95 1.38-.13-1.06.4-2.17 1.04-2.9.72-.83 1.98-1.44 2.91-1.46zM20.6 17.1c-.44 1-.65 1.45-1.22 2.34-.8 1.25-1.92 2.8-3.32 2.82-1.24.02-1.56-.8-3.24-.79-1.68 0-2.03.78-3.27.8-1.4.02-2.46-1.42-3.26-2.66-2.23-3.43-2.47-7.46-1.09-9.6.98-1.53 2.53-2.43 3.98-2.43 1.48 0 2.41.82 3.63.82 1.19 0 1.9-.82 3.63-.82 1.29 0 2.66.7 3.63 1.92-3.2 1.75-2.68 6.3.53 7.6z"/></svg>
+              Apple
+            </a>
+          </div>
+        </form>
+
+        <p class="switch">Don't have an account? <a href="#">Sign up free</a></p>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>

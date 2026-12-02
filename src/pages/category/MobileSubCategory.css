@@ -1,0 +1,270 @@
+/* =====================================================
+   MOBILE SUBCATEGORY
+===================================================== */
+
+.mobile-subcategory {
+  display: none;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .mobile-subcategory {
+
+    display: block;
+
+    width: 100%;
+
+    margin: 16px 0 20px;
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+  }
+
+
+  /* ===================================================
+     HEADER
+  =================================================== */
+
+  .mobile-subcategory-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    margin-bottom: 12px;
+
+    padding: 0 2px;
+  }
+
+
+  .mobile-subcategory-header h2 {
+
+    margin: 0;
+
+    color: #222222;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    line-height: 1.2;
+  }
+
+
+  .mobile-subcategory-header p {
+
+    margin: 4px 0 0;
+
+    color: #888888;
+
+    font-size: 10px;
+
+    line-height: 1.2;
+  }
+
+
+  .mobile-subcategory-arrow {
+
+    width: 28px;
+
+    height: 28px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f1f7f3;
+
+    color: #0b7a3b;
+
+    font-size: 16px;
+
+    font-weight: 700;
+
+    flex-shrink: 0;
+  }
+
+
+  /* ===================================================
+     HORIZONTAL SCROLL
+  =================================================== */
+
+  .mobile-subcategory-scroll {
+
+    width: 100%;
+
+    display: flex;
+
+    gap: 12px;
+
+    overflow-x: auto;
+
+    overflow-y: hidden;
+
+    padding: 3px 2px 8px;
+
+    box-sizing: border-box;
+
+    scrollbar-width: none;
+
+    -webkit-overflow-scrolling: touch;
+  }
+
+
+  .mobile-subcategory-scroll::-webkit-scrollbar {
+    display: none;
+  }
+
+
+  /* ===================================================
+     CARD
+  =================================================== */
+
+  .mobile-subcategory-card {
+
+    width: 78px;
+
+    min-width: 78px;
+
+    flex: 0 0 78px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 0;
+
+    border: none;
+
+    background: transparent;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+  }
+
+
+  /* ===================================================
+     IMAGE
+  =================================================== */
+
+  .mobile-subcategory-image {
+
+    width: 68px;
+
+    height: 68px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    border-radius: 12px;
+
+    background: #f7f8f7;
+
+    border: 1px solid #eeeeee;
+
+    transition:
+      transform 0.2s ease,
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+
+  .mobile-subcategory-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    display: block;
+
+    padding: 4px;
+
+    box-sizing: border-box;
+
+    object-fit: contain;
+
+    transition: transform 0.2s ease;
+  }
+
+
+  /* ===================================================
+     NAME
+  =================================================== */
+
+  .mobile-subcategory-card span {
+
+    width: 78px;
+
+    color: #333333;
+
+    font-size: 10px;
+
+    font-weight: 600;
+
+    line-height: 1.2;
+
+    text-align: center;
+
+    white-space: nowrap;
+
+    overflow: hidden;
+
+    text-overflow: ellipsis;
+  }
+
+
+  /* ===================================================
+     ACTIVE
+  =================================================== */
+
+  .mobile-subcategory-card.active
+  .mobile-subcategory-image {
+
+    border: 2px solid #0b7a3b;
+
+    box-shadow:
+      0 3px 10px rgba(11, 122, 59, 0.15);
+
+    transform: translateY(-2px);
+  }
+
+
+  .mobile-subcategory-card.active span {
+
+    color: #0b7a3b;
+
+    font-weight: 700;
+  }
+
+
+  .mobile-subcategory-card:hover
+  .mobile-subcategory-image img {
+
+    transform: scale(1.06);
+  }
+
+}

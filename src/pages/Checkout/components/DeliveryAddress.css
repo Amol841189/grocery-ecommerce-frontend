@@ -1,0 +1,816 @@
+/* =========================================================
+   DELIVERY ADDRESS CARD
+========================================================= */
+
+.checkout-card {
+    width: 100%;
+    background: #ffffff;
+
+    border: 1px solid #e7e7e7;
+    border-radius: 12px;
+
+    padding: 22px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.checkout-card-header {
+    margin-bottom: 20px;
+}
+
+.checkout-card-header > div {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.checkout-step {
+    width: 30px;
+    height: 30px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #f1f8f3;
+    color: #218838;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.checkout-card-header h2 {
+    margin: 0 0 4px;
+
+    color: #222;
+
+    font-size: 19px;
+    font-weight: 600;
+}
+
+.checkout-card-header p {
+    margin: 0;
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+
+/* =========================================================
+   SAVED ADDRESS
+========================================================= */
+
+.saved-address {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 18px;
+
+    border: 1px solid #dfe7e1;
+    border-radius: 10px;
+
+    background: #fcfffc;
+}
+
+
+/* =========================================================
+   SAVED ADDRESS HEADER
+========================================================= */
+
+.saved-address-header {
+    width: 100%;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+
+/* =========================================================
+   TITLE AREA
+========================================================= */
+
+.saved-address-title {
+    min-width: 0;
+
+    display: flex;
+    align-items: center;
+
+    gap: 9px;
+
+    flex-wrap: wrap;
+}
+
+
+/* =========================================================
+   ADDRESS TYPE LABEL
+========================================================= */
+
+.address-label {
+    min-height: 24px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 5px;
+
+    padding: 4px 8px;
+
+    box-sizing: border-box;
+
+    border-radius: 6px;
+
+    background: #edf7ef;
+    color: #218838;
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.4px;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   USER NAME
+========================================================= */
+
+.saved-address-name {
+    display: block;
+
+    min-width: 0;
+
+    color: #222;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    line-height: 1.4;
+
+    /*
+     * Prevent the name from becoming tiny/squeezed
+     */
+    word-break: break-word;
+}
+
+
+/* =========================================================
+   DEFAULT BADGE
+========================================================= */
+
+.default-address-badge {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 4px 7px;
+
+    border-radius: 5px;
+
+    background: #f4f7f5;
+    color: #6b756e;
+
+    font-size: 9px;
+    font-weight: 600;
+
+    white-space: nowrap;
+}
+
+
+/* =========================================================
+   CHECK
+========================================================= */
+
+.address-check {
+    width: 25px;
+    height: 25px;
+
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: #218838;
+    color: #ffffff;
+}
+
+
+/* =========================================================
+   ADDRESS DETAILS
+========================================================= */
+
+.saved-address-details {
+    margin-top: 15px;
+
+    padding-top: 13px;
+
+    border-top: 1px solid #edf0ed;
+}
+
+
+.saved-address-details p {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 8px;
+
+    margin: 7px 0;
+
+    color: #555;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+
+.saved-address-details p svg {
+    flex-shrink: 0;
+
+    margin-top: 2px;
+
+    color: #6f8173;
+}
+
+
+.address-detail-spacer {
+    width: 14px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   ADDRESS ACTIONS
+========================================================= */
+
+.saved-address-actions {
+    display: flex;
+
+    align-items: center;
+
+    gap: 15px;
+
+    margin-top: 17px;
+
+    padding-top: 14px;
+
+    border-top: 1px solid #eeeeee;
+}
+
+
+.edit-address-button,
+.change-address-button {
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 5px 0;
+
+    border: none;
+
+    background: transparent;
+
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.edit-address-button {
+    color: #218838;
+}
+
+
+.change-address-button {
+    color: #555;
+}
+
+
+.edit-address-button:hover,
+.change-address-button:hover {
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   ADD ADDRESS
+========================================================= */
+
+.add-address-button {
+    width: 100%;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+
+    padding: 14px;
+
+    box-sizing: border-box;
+
+    border: 1px dashed #b8cbbb;
+    border-radius: 9px;
+
+    background: #fbfdfb;
+
+    color: #218838;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.2s ease;
+}
+
+
+.add-address-button:hover {
+    background: #f3faf4;
+
+    border-color: #218838;
+}
+
+
+.add-address-icon {
+    font-size: 20px;
+}
+
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.checkout-form {
+    width: 100%;
+}
+
+
+.checkout-form-row {
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 14px;
+
+    margin-bottom: 15px;
+}
+
+
+.checkout-field {
+    min-width: 0;
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+
+    margin-bottom: 15px;
+}
+
+
+.checkout-field label {
+    color: #333;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.checkout-field input,
+.checkout-field textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    padding: 11px 12px;
+
+    border: 1px solid #dcdcdc;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #222;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+    transition: 0.2s ease;
+}
+
+
+.checkout-field input {
+    height: 42px;
+}
+
+
+.checkout-field textarea {
+    resize: vertical;
+
+    min-height: 80px;
+}
+
+
+.checkout-field input:focus,
+.checkout-field textarea:focus {
+    border-color: #218838;
+
+    box-shadow:
+        0 0 0 3px rgba(33, 136, 56, 0.08);
+}
+
+
+.checkout-field input::placeholder,
+.checkout-field textarea::placeholder {
+    color: #aaa;
+}
+
+
+/* =========================================================
+   INPUT WITH ICON
+========================================================= */
+
+.input-with-icon {
+    position: relative;
+
+    width: 100%;
+}
+
+
+.input-with-icon svg {
+    position: absolute;
+
+    left: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #89938c;
+
+    pointer-events: none;
+}
+
+
+.input-with-icon input {
+    padding-left: 37px;
+}
+
+
+/* =========================================================
+   SELECT WITH ICON
+========================================================= */
+
+.select-with-icon {
+    position: relative;
+
+    width: 100%;
+}
+
+
+.select-with-icon > svg {
+    position: absolute;
+
+    left: 12px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    color: #6f8173;
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+.select-with-icon select {
+    width: 100%;
+
+    height: 42px;
+
+    box-sizing: border-box;
+
+    padding: 0 38px 0 37px;
+
+    border: 1px solid #dcdcdc;
+
+    border-radius: 7px;
+
+    background: #ffffff;
+
+    color: #222;
+
+    font-family: inherit;
+
+    font-size: 13px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    transition: 0.2s ease;
+}
+
+
+.select-with-icon::after {
+    content: "⌄";
+
+    position: absolute;
+
+    right: 13px;
+    top: 50%;
+
+    transform: translateY(-55%);
+
+    color: #777;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    pointer-events: none;
+}
+
+
+.select-with-icon select:hover {
+    border-color: #c8c8c8;
+}
+
+
+.select-with-icon select:focus {
+    border-color: #218838;
+
+    box-shadow:
+        0 0 0 3px rgba(33, 136, 56, 0.08);
+}
+
+
+/* =========================================================
+   OPTIONAL
+========================================================= */
+
+.optional-label {
+    margin-left: 6px;
+
+    color: #999;
+
+    font-size: 10px;
+
+    font-weight: 400;
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.address-form-actions {
+    display: flex;
+
+    gap: 10px;
+}
+
+
+.save-address-button,
+.cancel-address-button {
+    height: 40px;
+
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 0 18px;
+
+    box-sizing: border-box;
+
+    border-radius: 7px;
+
+    font-family: inherit;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+
+.save-address-button {
+    border: 1px solid #218838;
+
+    background: #218838;
+
+    color: #ffffff;
+}
+
+
+.save-address-button:hover {
+    background: #1c7430;
+}
+
+
+.cancel-address-button {
+    border: 1px solid #dddddd;
+
+    background: #ffffff;
+
+    color: #555;
+}
+
+
+.cancel-address-button:hover {
+    background: #f7f7f7;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .checkout-card {
+        padding: 16px;
+
+        border-radius: 10px;
+    }
+
+
+    .checkout-card-header h2 {
+        font-size: 17px;
+    }
+
+
+    .checkout-card-header p {
+        font-size: 12px;
+    }
+
+
+    .saved-address {
+        padding: 14px;
+    }
+
+
+    /* ---------------------------------------------
+       SAVED ADDRESS HEADER
+    --------------------------------------------- */
+
+    .saved-address-header {
+        gap: 10px;
+    }
+
+
+    .saved-address-title {
+        gap: 7px;
+    }
+
+
+    .saved-address-name {
+        font-size: 14px;
+
+        /*
+         * Allow name to use full available width
+         */
+        flex: 1 1 100%;
+    }
+
+
+    .address-label {
+        font-size: 9px;
+    }
+
+
+    .default-address-badge {
+        font-size: 8px;
+    }
+
+
+    .saved-address-details {
+        margin-top: 13px;
+    }
+
+
+    .saved-address-details p {
+        font-size: 12.5px;
+    }
+
+
+    /* ---------------------------------------------
+       FORM
+    --------------------------------------------- */
+
+    .checkout-form-row {
+        grid-template-columns: 1fr;
+
+        gap: 0;
+    }
+
+
+    .address-form-actions {
+        flex-direction: column;
+    }
+
+
+    .save-address-button,
+    .cancel-address-button {
+        width: 100%;
+    }
+
+
+    /* ---------------------------------------------
+       ACTIONS
+    --------------------------------------------- */
+
+    .saved-address-actions {
+        gap: 13px;
+    }
+
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+
+    .checkout-card {
+        padding: 13px;
+    }
+
+
+    .saved-address {
+        padding: 12px;
+    }
+
+
+    .saved-address-header {
+        align-items: flex-start;
+    }
+
+
+    .saved-address-name {
+        font-size: 14px;
+    }
+
+
+    .address-check {
+        width: 23px;
+        height: 23px;
+    }
+
+
+    .saved-address-actions {
+        gap: 11px;
+
+        flex-wrap: wrap;
+    }
+
+
+    .edit-address-button,
+    .change-address-button {
+        font-size: 12px;
+    }
+
+}

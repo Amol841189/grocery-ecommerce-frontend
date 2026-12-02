@@ -1,0 +1,376 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
+    background:
+        radial-gradient(circle at 10% 0%,
+            rgba(33, 136, 56, 0.035),
+            transparent 30%),
+        #f8faf9;
+
+    color: #222;
+}
+
+
+/* =================================
+   MAIN
+================================= */
+
+.main {
+    max-width: 1400px;
+
+    margin: auto;
+
+    padding: 28px 40px;
+}
+
+
+/* =================================
+   SIDEBAR + PRODUCTS
+================================= */
+
+.shop-layout {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 22px;
+
+    /*
+       Fixed height so the
+       product section can scroll
+    */
+    height: calc(100vh - 150px);
+}
+
+
+/* =================================
+   PRODUCTS SECTION
+================================= */
+
+.products-section {
+    flex: 1;
+
+    min-width: 0;
+
+    height: 120%;
+
+    /*
+       ONLY PRODUCTS SCROLL
+    */
+    overflow-y: auto;
+
+    overflow-x: hidden;
+
+    padding-right: 8px;
+}
+
+
+/* Product scrollbar */
+
+.products-section::-webkit-scrollbar {
+    width: 6px;
+}
+
+.products-section::-webkit-scrollbar-thumb {
+    background: #d0d0d0;
+
+    border-radius: 10px;
+}
+
+.products-section::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* =================================
+   PAGE TITLE
+================================= */
+
+.page-title {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.page-title h1 {
+    margin: 0;
+
+    font-size: 25px;
+}
+
+.page-title p {
+    margin-top: 6px;
+
+    margin-bottom: 0;
+
+    color: #777;
+
+    font-size: 13px;
+}
+
+.page-title>span {
+    color: #777;
+
+    font-size: 13px;
+
+    white-space: nowrap;
+}
+
+
+/* =================================
+   PRODUCT GRID
+================================= */
+
+.product-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fill, minmax(180px, 1fr));
+
+    gap: 14px;
+
+    padding-bottom: 30px;
+}
+
+
+/* =================================
+   NO PRODUCTS
+================================= */
+
+.no-products {
+    grid-column: 1 / -1;
+
+    min-height: 300px;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    color: #777;
+}
+
+.no-products-icon {
+    font-size: 45px;
+
+    margin-bottom: 10px;
+}
+
+.no-products h3 {
+    margin: 5px 0;
+
+    color: #333;
+
+    font-size: 18px;
+}
+
+.no-products p {
+    margin: 5px 0;
+
+    font-size: 13px;
+}
+
+
+/* =================================
+   LOADING
+================================= */
+
+.loading {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    font-size: 18px;
+
+    color: #555;
+}
+
+
+/* =================================
+   ERROR
+================================= */
+
+.error {
+    min-height: 100vh;
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    color: #e53935;
+
+    font-size: 15px;
+}
+
+
+/* =================================
+   TABLET
+================================= */
+
+@media (max-width: 900px) {
+
+    .main {
+        padding: 22px 20px;
+    }
+
+    .shop-layout {
+        gap: 15px;
+
+        height: calc(100vh - 140px);
+    }
+
+    .product-grid {
+        grid-template-columns:
+            repeat(auto-fill, minmax(175px, 1fr));
+
+        gap: 12px;
+    }
+
+}
+
+
+/* =================================
+   MOBILE
+================================= */
+
+@media (max-width: 800px) {
+
+    /*
+       On mobile, allow normal
+       page scrolling.
+    */
+
+    .shop-layout {
+        display: block;
+
+        height: auto;
+    }
+
+    .products-section {
+        width: 100%;
+
+        height: auto;
+
+        overflow-y: visible;
+
+        overflow-x: visible;
+
+        padding-right: 0;
+    }
+
+}
+
+
+@media (max-width: 600px) {
+
+    .main {
+        padding: 18px 10px;
+    }
+
+    .page-title {
+        margin-bottom: 15px;
+    }
+
+    .page-title h1 {
+        font-size: 19px;
+    }
+
+    .page-title p {
+        font-size: 11px;
+    }
+
+    .page-title>span {
+        font-size: 11px;
+    }
+
+    .product-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+
+        gap: 9px;
+    }
+
+}
+
+.pagination-container {
+    width: 100%;
+    margin: 35px 0 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+.pagination-container p {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.pagination-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pagination-buttons button {
+    min-width: 38px;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #fff;
+    color: #334155;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.pagination-buttons button:hover:not(:disabled),
+.pagination-buttons button.active-page {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #fff;
+}
+
+.pagination-buttons button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+@media (max-width: 480px) {
+    .pagination-buttons {
+        gap: 5px;
+    }
+
+    .pagination-buttons button {
+        min-width: 34px;
+        height: 34px;
+        padding: 0 8px;
+        font-size: 12px;
+    }
+}

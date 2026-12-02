@@ -1,0 +1,125 @@
+/* =====================================================
+   ADD + QUANTITY — SAME SIZE
+===================================================== */
+
+.add-button,
+.quantity-control {
+  width: 76px;
+  height: 30px;
+  box-sizing: border-box;
+
+  border: 1px solid #0b7a3b;
+  border-radius: 6px;
+
+  background: #ffffff;
+}
+
+
+/* =====================================================
+   ADD BUTTON
+===================================================== */
+
+.add-button {
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #0b7a3b;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  cursor: pointer;
+}
+
+.add-button:hover {
+  background: #0b7a3b;
+  color: #ffffff;
+}
+
+.add-button:active {
+  transform: scale(0.97);
+}
+
+.add-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   QUANTITY CONTROL
+===================================================== */
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   + / - BUTTON
+===================================================== */
+
+.quantity-control button {
+  width: 24px;
+  height: 28px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  background: transparent;
+
+  color: #0b7a3b;
+
+  font-size: 17px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.quantity-control button:hover {
+  background: #eaf7ef;
+}
+
+.quantity-control button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   QUANTITY NUMBER
+===================================================== */
+
+.quantity-control span {
+  flex: 1;
+
+  text-align: center;
+
+  color: #222222;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  user-select: none;
+}
+
+
+/* =====================================================
+   UPDATING
+===================================================== */
+
+.quantity-control.updating {
+  opacity: 0.55;
+  pointer-events: none;
+}

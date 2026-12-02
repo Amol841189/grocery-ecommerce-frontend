@@ -1,0 +1,982 @@
+/* =====================================================
+   ADMIN SUBCATEGORY PAGE
+===================================================== */
+
+.admin-subcategory-page {
+  width: 100%;
+  padding: 28px;
+  box-sizing: border-box;
+  background: #f8fafc;
+  color: #172033;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.admin-subcategory-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.admin-subcategory-header > div:first-child {
+  min-width: 0;
+}
+
+.admin-page-label {
+  display: inline-block;
+  margin-bottom: 7px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+
+  color: #64748b;
+}
+
+.admin-subcategory-header h1 {
+  margin: 0;
+
+  font-size: 28px;
+  line-height: 1.2;
+  font-weight: 700;
+
+  color: #172033;
+}
+
+.admin-subcategory-header p {
+  margin: 7px 0 0;
+
+  font-size: 14px;
+  line-height: 1.5;
+
+  color: #64748b;
+}
+
+
+/* =====================================================
+   HEADER ACTIONS
+===================================================== */
+
+.subcategory-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+
+/* =====================================================
+   REFRESH BUTTON
+===================================================== */
+
+.subcategory-refresh-button {
+  width: 38px;
+  height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+
+  background: #ffffff;
+  color: #475569;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.subcategory-refresh-button:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #172033;
+}
+
+.subcategory-refresh-button:active {
+  transform: scale(0.96);
+}
+
+
+/* =====================================================
+   ADD BUTTON
+===================================================== */
+
+.add-subcategory-button {
+  height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 0 14px;
+
+  border: 1px solid #172033;
+  border-radius: 8px;
+
+  background: #172033;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.add-subcategory-button:hover {
+  background: #263449;
+  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
+}
+
+.add-subcategory-button:active {
+  transform: translateY(1px);
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+.subcategory-error {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+
+  margin-bottom: 20px;
+  padding: 12px 14px;
+
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+
+  background: #fff7f7;
+  color: #b91c1c;
+
+  font-size: 13px;
+}
+
+.subcategory-error button {
+  border: none;
+  background: transparent;
+
+  color: #b91c1c;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+.subcategory-error button:hover {
+  text-decoration: underline;
+}
+
+
+/* =====================================================
+   FORM CARD
+===================================================== */
+
+.subcategory-form-card {
+  margin-bottom: 24px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   FORM HEADER
+===================================================== */
+
+.subcategory-form-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding: 18px 20px;
+
+  border-bottom: 1px solid #edf1f5;
+}
+
+.subcategory-form-header h2 {
+  margin: 0;
+
+  font-size: 16px;
+  font-weight: 700;
+
+  color: #172033;
+}
+
+.subcategory-form-header p {
+  margin: 5px 0 0;
+
+  font-size: 13px;
+  color: #64748b;
+}
+
+.subcategory-form-close {
+  width: 32px;
+  height: 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #64748b;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.subcategory-form-close:hover {
+  background: #f8fafc;
+  color: #172033;
+  border-color: #cbd5e1;
+}
+
+.subcategory-form-close:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.subcategory-form {
+  padding: 20px;
+}
+
+.subcategory-form-field {
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 16px;
+}
+
+.subcategory-form-field label {
+  margin-bottom: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #334155;
+}
+
+.subcategory-form-field input,
+.subcategory-form-field textarea,
+.subcategory-form-field select {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 10px 12px;
+
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #172033;
+
+  font-family: inherit;
+  font-size: 13px;
+
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.subcategory-form-field input {
+  height: 40px;
+}
+
+.subcategory-form-field select {
+  height: 40px;
+}
+
+.subcategory-form-field textarea {
+  resize: vertical;
+  min-height: 82px;
+  line-height: 1.5;
+}
+
+.subcategory-form-field input::placeholder,
+.subcategory-form-field textarea::placeholder {
+  color: #94a3b8;
+}
+
+.subcategory-form-field input:focus,
+.subcategory-form-field textarea:focus,
+.subcategory-form-field select:focus {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.12);
+}
+
+.subcategory-form-field input:disabled,
+.subcategory-form-field textarea:disabled,
+.subcategory-form-field select:disabled {
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   FORM ACTIONS
+===================================================== */
+
+.subcategory-form-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 20px;
+  padding-top: 18px;
+
+  border-top: 1px solid #edf1f5;
+}
+
+.subcategory-save-button {
+  height: 38px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 0 14px;
+
+  border: 1px solid #172033;
+  border-radius: 7px;
+
+  background: #172033;
+  color: #ffffff;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.subcategory-save-button:hover {
+  background: #263449;
+}
+
+.subcategory-save-button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.subcategory-cancel-button {
+  height: 38px;
+
+  padding: 0 14px;
+
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #475569;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.subcategory-cancel-button:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+  color: #172033;
+}
+
+.subcategory-cancel-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+
+/* =====================================================
+   SUMMARY
+===================================================== */
+
+.subcategory-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+
+  margin-bottom: 24px;
+}
+
+.subcategory-summary-card {
+  min-height: 82px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  gap: 13px;
+
+  padding: 16px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.03);
+}
+
+.subcategory-summary-icon {
+  width: 38px;
+  height: 38px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+
+  background: #f8fafc;
+  color: #475569;
+}
+
+.subcategory-summary-card span {
+  display: block;
+
+  margin-bottom: 4px;
+
+  font-size: 12px;
+  color: #64748b;
+}
+
+.subcategory-summary-card strong {
+  display: block;
+
+  font-size: 22px;
+  line-height: 1;
+
+  font-weight: 700;
+  color: #172033;
+}
+
+
+/* =====================================================
+   TABLE CARD
+===================================================== */
+
+.subcategory-table-card {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+
+  background: #ffffff;
+
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+
+  overflow: hidden;
+}
+
+
+/* =====================================================
+   TABLE HEADER
+===================================================== */
+
+.subcategory-table-header {
+  min-height: 72px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  gap: 20px;
+
+  padding: 15px 18px;
+
+  border-bottom: 1px solid #edf1f5;
+}
+
+.subcategory-table-header h2 {
+  margin: 0 0 4px;
+
+  font-size: 15px;
+  font-weight: 700;
+
+  color: #172033;
+}
+
+.subcategory-table-header > div:first-child span {
+  font-size: 12px;
+  color: #64748b;
+}
+
+
+/* =====================================================
+   TOOLBAR
+===================================================== */
+
+.subcategory-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+.subcategory-search {
+  width: 230px;
+  height: 36px;
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 0 10px;
+
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #94a3b8;
+
+  transition: 0.2s ease;
+}
+
+.subcategory-search:focus-within {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.1);
+}
+
+.subcategory-search input {
+  width: 100%;
+  height: 100%;
+
+  border: none;
+  outline: none;
+
+  background: transparent;
+
+  color: #172033;
+
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.subcategory-search input::placeholder {
+  color: #94a3b8;
+}
+
+
+/* =====================================================
+   CATEGORY FILTER
+===================================================== */
+
+.subcategory-filter {
+  height: 36px;
+
+  padding: 0 30px 0 10px;
+
+  border: 1px solid #dbe2ea;
+  border-radius: 7px;
+
+  background: #ffffff;
+  color: #475569;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  outline: none;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+}
+
+.subcategory-filter:focus {
+  border-color: #94a3b8;
+  box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.1);
+}
+
+
+/* =====================================================
+   TABLE WRAPPER
+===================================================== */
+
+.subcategory-table-wrapper {
+  width: 100%;
+  overflow-x: auto;
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.subcategory-table {
+  width: 100%;
+  border-collapse: collapse;
+
+  min-width: 620px;
+}
+
+.subcategory-table thead {
+  background: #f8fafc;
+}
+
+.subcategory-table th {
+  padding: 11px 18px;
+
+  border-bottom: 1px solid #e2e8f0;
+
+  text-align: left;
+  white-space: nowrap;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+
+  color: #64748b;
+}
+
+.subcategory-table td {
+  padding: 13px 18px;
+
+  border-bottom: 1px solid #edf1f5;
+
+  font-size: 13px;
+
+  color: #334155;
+
+  vertical-align: middle;
+}
+
+.subcategory-table tbody tr {
+  transition: background 0.15s ease;
+}
+
+.subcategory-table tbody tr:hover {
+  background: #fafbfc;
+}
+
+.subcategory-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* =====================================================
+   SUBCATEGORY NAME
+===================================================== */
+
+.subcategory-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  min-width: 190px;
+}
+
+.subcategory-icon {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 7px;
+
+  background: #f8fafc;
+  color: #475569;
+}
+
+.subcategory-name strong {
+  font-size: 13px;
+  font-weight: 600;
+
+  color: #172033;
+}
+
+
+/* =====================================================
+   ID
+===================================================== */
+
+.subcategory-id {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 7px;
+
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+
+  background: #f8fafc;
+
+  color: #64748b;
+
+  font-family: monospace;
+  font-size: 11px;
+}
+
+
+/* =====================================================
+   ACTIONS
+===================================================== */
+
+.subcategory-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.subcategory-edit-button,
+.subcategory-delete-button {
+  width: 31px;
+  height: 31px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 6px;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.subcategory-edit-button {
+  border: 1px solid #dbe2ea;
+
+  background: #ffffff;
+  color: #475569;
+}
+
+.subcategory-edit-button:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+  color: #172033;
+}
+
+.subcategory-delete-button {
+  border: 1px solid #fee2e2;
+
+  background: #ffffff;
+  color: #dc2626;
+}
+
+.subcategory-delete-button:hover {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #b91c1c;
+}
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.subcategory-empty {
+  height: 220px;
+
+  text-align: center !important;
+
+  color: #94a3b8 !important;
+}
+
+.subcategory-empty svg {
+  margin-bottom: 8px;
+}
+
+.subcategory-empty h3 {
+  margin: 0 0 4px;
+
+  font-size: 14px;
+  font-weight: 600;
+
+  color: #475569;
+}
+
+.subcategory-empty p {
+  margin: 0;
+
+  font-size: 12px;
+
+  color: #94a3b8;
+}
+
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.admin-subcategory-loading {
+  min-height: 280px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  color: #64748b;
+
+  font-size: 13px;
+}
+
+.loading-icon {
+  animation: subcategory-spin 1s linear infinite;
+}
+
+@keyframes subcategory-spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+  .admin-subcategory-page {
+    padding: 20px;
+  }
+
+  .admin-subcategory-header {
+    align-items: flex-start;
+  }
+
+  .subcategory-table-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .subcategory-toolbar {
+    width: 100%;
+  }
+
+  .subcategory-search {
+    flex: 1;
+    width: auto;
+  }
+
+  .subcategory-filter {
+    min-width: 150px;
+  }
+}
+
+
+@media (max-width: 650px) {
+
+  .admin-subcategory-page {
+    padding: 15px;
+  }
+
+  .admin-subcategory-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .admin-subcategory-header h1 {
+    font-size: 24px;
+  }
+
+  .subcategory-header-actions {
+    width: 100%;
+  }
+
+  .subcategory-refresh-button {
+    width: 38px;
+    flex-shrink: 0;
+  }
+
+  .add-subcategory-button {
+    flex: 1;
+  }
+
+  .subcategory-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .subcategory-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .subcategory-search {
+    width: 100%;
+  }
+
+  .subcategory-filter {
+    width: 100%;
+  }
+
+  .subcategory-form {
+    padding: 15px;
+  }
+
+  .subcategory-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .subcategory-save-button,
+  .subcategory-cancel-button {
+    width: 100%;
+  }
+
+  .subcategory-table-header {
+    padding: 14px;
+  }
+
+  .subcategory-table th,
+  .subcategory-table td {
+    padding: 11px 14px;
+  }
+}

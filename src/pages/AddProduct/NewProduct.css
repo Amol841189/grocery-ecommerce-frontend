@@ -1,0 +1,415 @@
+/* =========================================================
+   FRESHBASKET - NEW PRODUCT PAGE
+   GLASS UI
+========================================================= */
+
+.new-product-page {
+  min-height: 100vh;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 28px;
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(72, 170, 92, 0.12),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 85%,
+      rgba(80, 140, 220, 0.08),
+      transparent 30%
+    ),
+    #f3f7f4;
+
+  color: #202822;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.new-product-container {
+  width: min(1050px, 100%);
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.page-header {
+  margin-bottom: 22px;
+}
+
+.page-header h1 {
+  margin: 0;
+
+  color: #202822;
+
+  font-size: 28px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.page-header p {
+  margin: 7px 0 0;
+
+  color: #7b867f;
+
+  font-size: 12px;
+}
+
+
+/* =========================================================
+   SUCCESS / ERROR
+========================================================= */
+
+.success-message,
+.error-message {
+  margin-bottom: 16px;
+  padding: 12px 15px;
+
+  border-radius: 11px;
+
+  font-size: 12px;
+  font-weight: 550;
+
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+}
+
+.success-message {
+  border: 1px solid rgba(35, 136, 35, 0.18);
+
+  background: rgba(35, 136, 35, 0.09);
+
+  color: #238823;
+
+  box-shadow:
+    0 5px 18px rgba(35, 136, 35, 0.05);
+}
+
+.error-message {
+  border: 1px solid rgba(200, 60, 70, 0.18);
+
+  background: rgba(210, 70, 80, 0.08);
+
+  color: #c13d48;
+
+  box-shadow:
+    0 5px 18px rgba(200, 60, 70, 0.05);
+}
+
+
+/* =========================================================
+   PRODUCT FORM
+========================================================= */
+
+.product-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+
+/* =========================================================
+   COMMON GLASS CARD
+========================================================= */
+
+.product-form > div {
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   GLASS SECTIONS
+   Category removed
+========================================================= */
+
+.product-information,
+.product-pricing,
+.product-image-upload,
+.product-form-actions {
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.52);
+
+  box-shadow:
+    0 10px 30px rgba(40, 60, 47, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* =========================================================
+   COMMON SECTION TITLE
+========================================================= */
+
+.new-product-page h2 {
+  color: #29332d;
+}
+
+.new-product-page h3 {
+  color: #354039;
+}
+
+
+/* =========================================================
+   LABELS
+========================================================= */
+
+.new-product-page label {
+  color: #5e6962;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.new-product-page input,
+.new-product-page textarea,
+.new-product-page select {
+  box-sizing: border-box;
+
+  border: 1px solid rgba(207, 216, 210, 0.85);
+  border-radius: 9px;
+
+  outline: none;
+
+  background: rgba(255, 255, 255, 0.58);
+
+  color: #29322d;
+
+  font-family: inherit;
+  font-size: 12px;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+
+  transition:
+    border-color 0.16s ease,
+    background 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+
+/* =========================================================
+   INPUT HOVER
+========================================================= */
+
+.new-product-page input:hover,
+.new-product-page textarea:hover,
+.new-product-page select:hover {
+  border-color: rgba(180, 193, 184, 0.95);
+}
+
+
+/* =========================================================
+   INPUT FOCUS
+========================================================= */
+
+.new-product-page input:focus,
+.new-product-page textarea:focus,
+.new-product-page select:focus {
+  border-color: rgba(35, 136, 35, 0.42);
+
+  background: rgba(255, 255, 255, 0.82);
+
+  box-shadow:
+    0 0 0 3px rgba(35, 136, 35, 0.07);
+}
+
+
+/* =========================================================
+   PLACEHOLDER
+========================================================= */
+
+.new-product-page input::placeholder,
+.new-product-page textarea::placeholder {
+  color: #a0aaa3;
+}
+
+
+/* =========================================================
+   DISABLED
+========================================================= */
+
+.new-product-page input:disabled,
+.new-product-page select:disabled,
+.new-product-page textarea:disabled {
+  background: rgba(235, 240, 236, 0.55);
+
+  color: #89928c;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.new-product-page button {
+  font-family: inherit;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.16s ease,
+    background 0.16s ease,
+    border-color 0.16s ease,
+    box-shadow 0.16s ease;
+}
+
+.new-product-page button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.new-product-page button:disabled {
+  opacity: 0.55;
+
+  cursor: not-allowed;
+}
+
+
+/* =========================================================
+   GREEN PRIMARY BUTTON
+========================================================= */
+
+.new-product-page .primary-button,
+.new-product-page .submit-button {
+  border: 1px solid rgba(35, 136, 35, 0.4);
+  border-radius: 9px;
+
+  background: rgba(35, 136, 35, 0.9);
+
+  color: #ffffff;
+
+  box-shadow:
+    0 6px 18px rgba(35, 136, 35, 0.16);
+}
+
+.new-product-page .primary-button:hover,
+.new-product-page .submit-button:hover {
+  background: #238823;
+
+  box-shadow:
+    0 8px 22px rgba(35, 136, 35, 0.22);
+}
+
+
+/* =========================================================
+   SECONDARY BUTTON
+========================================================= */
+
+.new-product-page .secondary-button,
+.new-product-page .cancel-button {
+  border: 1px solid rgba(210, 218, 213, 0.85);
+  border-radius: 9px;
+
+  background: rgba(255, 255, 255, 0.55);
+
+  color: #667169;
+
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.new-product-page .secondary-button:hover,
+.new-product-page .cancel-button:hover {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+
+/* =========================================================
+   FILE INPUT
+========================================================= */
+
+.new-product-page input[type="file"] {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+
+/* =========================================================
+   IMAGE PREVIEW
+========================================================= */
+
+.new-product-page img {
+  max-width: 100%;
+}
+
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+.new-product-page::-webkit-scrollbar {
+  width: 7px;
+}
+
+.new-product-page::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.new-product-page::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+
+  background: rgba(100, 120, 108, 0.25);
+}
+
+.new-product-page::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 120, 108, 0.4);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 900px) {
+
+  .new-product-page {
+    padding: 20px;
+  }
+
+  .new-product-container {
+    width: 100%;
+  }
+}
+
+
+@media (max-width: 600px) {
+
+  .new-product-page {
+    padding: 14px;
+  }
+
+  .page-header h1 {
+    font-size: 23px;
+  }
+
+  .page-header p {
+    font-size: 11px;
+  }
+
+  .product-form {
+    gap: 12px;
+  }
+
+  .success-message,
+  .error-message {
+    padding: 10px 12px;
+
+    font-size: 11px;
+  }
+}

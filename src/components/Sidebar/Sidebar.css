@@ -1,0 +1,149 @@
+.sidebar {
+  width: 240px;
+
+  min-width: 240px;
+
+  height: calc(100vh - 130px);
+
+  position: sticky;
+
+  top: 130px;
+
+  overflow-y: auto;
+
+  background: #ffffff;
+
+  border-right: 1px solid #eeeeee;
+
+  padding: 20px 14px;
+
+  scrollbar-width: thin;
+}
+
+/* =====================================================
+   SECTION
+===================================================== */
+
+.sidebar-section {
+  padding-bottom: 20px;
+
+  margin-bottom: 20px;
+
+  border-bottom: 1px solid #eeeeee;
+}
+
+.sidebar-section:last-child {
+  border-bottom: none;
+}
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.sidebar-title {
+  margin: 0 0 12px;
+
+  padding: 0 8px;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  color: #222222;
+}
+
+/* =====================================================
+   OPTIONS
+===================================================== */
+
+.sidebar-options {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.sidebar-option {
+  width: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  border: none;
+
+  background: transparent;
+
+  padding: 10px 10px;
+
+  border-radius: 7px;
+
+  color: #555555;
+
+  font-size: 13px;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: 0.2s;
+}
+
+.sidebar-option:hover {
+  background: #f3f9f4;
+
+  color: #0b7a3b;
+}
+
+.sidebar-option.active {
+  background: #e9f7ed;
+
+  color: #0b7a3b;
+
+  font-weight: 600;
+}
+
+/* =====================================================
+   STOCK FILTER
+===================================================== */
+
+.stock-filter {
+  display: flex;
+
+  align-items: center;
+
+  gap: 9px;
+
+  padding: 8px;
+
+  cursor: pointer;
+
+  font-size: 13px;
+
+  color: #555555;
+}
+
+.stock-filter input {
+  width: 17px;
+
+  height: 17px;
+
+  accent-color: #0b7a3b;
+
+  cursor: pointer;
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+  .sidebar {
+    display: none;
+  }
+
+}

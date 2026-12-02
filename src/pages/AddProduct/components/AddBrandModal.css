@@ -1,0 +1,351 @@
+/* =====================================================
+   OVERLAY
+===================================================== */
+
+.add-brand-modal-overlay {
+    position: fixed;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.5);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    z-index: 9999;
+}
+
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.add-brand-modal {
+    width: 100%;
+    max-width: 480px;
+
+    background: #ffffff;
+
+    border-radius: 16px;
+
+    padding: 24px;
+
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.2);
+
+    animation: addBrandModalIn 0.2s ease;
+}
+
+
+@keyframes addBrandModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.add-brand-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    margin-bottom: 22px;
+}
+
+.add-brand-modal-header h2 {
+    margin: 0;
+
+    font-size: 22px;
+    font-weight: 700;
+
+    color: #111827;
+}
+
+.add-brand-modal-header p {
+    margin: 5px 0 0;
+
+    color: #6b7280;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   CLOSE
+===================================================== */
+
+.add-brand-close-btn {
+    border: none;
+
+    background: transparent;
+
+    font-size: 28px;
+    line-height: 1;
+
+    color: #6b7280;
+
+    cursor: pointer;
+
+    padding: 0 4px;
+}
+
+.add-brand-close-btn:hover {
+    color: #111827;
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+.add-brand-error {
+    background: #fef2f2;
+
+    color: #dc2626;
+
+    border: 1px solid #fecaca;
+
+    padding: 10px 12px;
+
+    border-radius: 8px;
+
+    font-size: 14px;
+
+    margin-bottom: 16px;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.add-brand-form-group {
+    margin-bottom: 18px;
+}
+
+.add-brand-form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: #374151;
+}
+
+
+/* =====================================================
+   BRAND DROPDOWN
+===================================================== */
+
+.add-brand-form-group select {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    padding: 11px 12px;
+
+    background: #ffffff;
+
+    color: #111827;
+
+    font-size: 14px;
+
+    outline: none;
+
+    cursor: pointer;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.add-brand-form-group select:focus {
+    border-color: #111827;
+
+    box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.08);
+}
+
+.add-brand-form-group select:disabled {
+    background: #f3f4f6;
+
+    color: #9ca3af;
+
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   DESCRIPTION
+===================================================== */
+
+.add-brand-form-group textarea {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d1d5db;
+
+    border-radius: 8px;
+
+    padding: 11px 12px;
+
+    font-size: 14px;
+
+    color: #111827;
+
+    background: #ffffff;
+
+    outline: none;
+
+    resize: vertical;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.add-brand-form-group textarea:focus {
+    border-color: #111827;
+
+    box-shadow: 0 0 0 2px rgba(17, 24, 39, 0.08);
+}
+
+.add-brand-form-group textarea:disabled {
+    background: #f3f4f6;
+
+    color: #9ca3af;
+
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   SUBCATEGORY
+===================================================== */
+
+.add-brand-subcategory {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 4px;
+
+    background: #f3f4f6;
+
+    border-radius: 8px;
+
+    padding: 12px;
+
+    margin-bottom: 22px;
+
+    font-size: 13px;
+}
+
+.add-brand-subcategory span {
+    color: #6b7280;
+}
+
+.add-brand-subcategory strong {
+    color: #111827;
+
+    font-size: 14px;
+}
+
+
+/* =====================================================
+   ACTIONS
+===================================================== */
+
+.add-brand-actions {
+    display: flex;
+
+    justify-content: flex-end;
+
+    gap: 10px;
+}
+
+.add-brand-cancel-btn,
+.add-brand-save-btn {
+    border: none;
+
+    border-radius: 8px;
+
+    padding: 10px 18px;
+
+    font-size: 14px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.add-brand-cancel-btn {
+    background: #f3f4f6;
+
+    color: #374151;
+}
+
+.add-brand-cancel-btn:hover {
+    background: #e5e7eb;
+}
+
+.add-brand-save-btn {
+    background: #111827;
+
+    color: #ffffff;
+}
+
+.add-brand-save-btn:hover {
+    background: #000000;
+}
+
+.add-brand-cancel-btn:disabled,
+.add-brand-save-btn:disabled {
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 500px) {
+
+    .add-brand-modal {
+        padding: 20px;
+
+        border-radius: 12px;
+    }
+
+    .add-brand-actions {
+        flex-direction: column-reverse;
+    }
+
+    .add-brand-cancel-btn,
+    .add-brand-save-btn {
+        width: 100%;
+    }
+}

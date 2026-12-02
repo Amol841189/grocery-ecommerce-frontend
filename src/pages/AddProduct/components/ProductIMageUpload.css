@@ -1,0 +1,340 @@
+/* =========================================================
+   FRESHBASKET - PRODUCT IMAGE UPLOAD
+   GLASS UI
+========================================================= */
+
+
+/* =========================================================
+   MAIN SECTION
+========================================================= */
+
+.form-section {
+  box-sizing: border-box;
+
+  padding: 20px;
+
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  border-radius: 16px;
+
+  background: rgba(255, 255, 255, 0.52);
+
+  box-shadow:
+    0 10px 30px rgba(40, 60, 47, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
+
+.form-section h2 {
+  margin: 0;
+
+  color: #29332d;
+
+  font-size: 15px;
+  font-weight: 650;
+}
+
+
+/* =========================================================
+   HELP TEXT
+========================================================= */
+
+.image-help {
+  margin: 6px 0 16px;
+
+  color: #87918a;
+
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   UPLOAD AREA
+========================================================= */
+
+.image-upload-area {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
+/* =========================================================
+   EMPTY UPLOAD BOX
+========================================================= */
+
+.upload-box {
+  width: 100%;
+  min-height: 170px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border: 1px dashed rgba(35, 136, 35, 0.35);
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.36);
+
+  color: #536057;
+
+  font-size: 12px;
+  font-weight: 550;
+
+  cursor: pointer;
+
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+
+/* =========================================================
+   UPLOAD BOX HOVER
+========================================================= */
+
+.upload-box:hover {
+  background: rgba(35, 136, 35, 0.055);
+
+  border-color: rgba(35, 136, 35, 0.55);
+
+  box-shadow:
+    0 8px 20px rgba(35, 136, 35, 0.07);
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   UPLOAD ICON
+========================================================= */
+
+.upload-icon {
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-bottom: 3px;
+
+  border: 1px solid rgba(35, 136, 35, 0.18);
+  border-radius: 12px;
+
+  background: rgba(35, 136, 35, 0.08);
+
+  color: #238823;
+
+  font-size: 25px;
+  font-weight: 300;
+
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+
+/* =========================================================
+   FILE TYPE TEXT
+========================================================= */
+
+.upload-box small {
+  color: #9aa39d;
+
+  font-size: 9px;
+  font-weight: 400;
+}
+
+
+/* =========================================================
+   IMAGE PREVIEW
+========================================================= */
+
+.image-preview {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  width: 100%;
+  min-height: 130px;
+
+  box-sizing: border-box;
+
+  padding: 12px;
+
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 13px;
+
+  background: rgba(255, 255, 255, 0.42);
+
+  box-shadow:
+    0 6px 20px rgba(40, 60, 47, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.image-preview img {
+  width: 110px;
+  height: 110px;
+
+  flex-shrink: 0;
+
+  object-fit: cover;
+
+  border: 1px solid rgba(215, 222, 217, 0.8);
+  border-radius: 11px;
+
+  background: #f4f7f4;
+
+  box-shadow:
+    0 4px 12px rgba(40, 60, 47, 0.07);
+}
+
+
+/* =========================================================
+   IMAGE INFO
+========================================================= */
+
+.image-info {
+  min-width: 0;
+
+  flex: 1;
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+
+.image-info strong {
+  overflow: hidden;
+
+  color: #39443d;
+
+  font-size: 11px;
+  font-weight: 600;
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+
+.image-info span {
+  color: #8a948d;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   REMOVE IMAGE
+========================================================= */
+
+.remove-image {
+  flex-shrink: 0;
+
+  height: 34px;
+
+  padding: 0 12px;
+
+  border: 1px solid rgba(190, 65, 70, 0.2);
+  border-radius: 8px;
+
+  background: rgba(210, 70, 80, 0.07);
+
+  color: #c2484f;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition:
+    background 0.18s ease,
+    border-color 0.18s ease,
+    box-shadow 0.18s ease,
+    transform 0.18s ease;
+}
+
+
+/* =========================================================
+   REMOVE HOVER
+========================================================= */
+
+.remove-image:hover {
+  background: rgba(210, 70, 80, 0.12);
+
+  border-color: rgba(190, 65, 70, 0.35);
+
+  box-shadow:
+    0 5px 14px rgba(190, 65, 70, 0.08);
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   REMOVE ACTIVE
+========================================================= */
+
+.remove-image:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 600px) {
+
+  .form-section {
+    padding: 16px;
+  }
+
+  .upload-box {
+    min-height: 145px;
+  }
+
+  .image-preview {
+    flex-wrap: wrap;
+  }
+
+  .image-preview img {
+    width: 90px;
+    height: 90px;
+  }
+
+  .image-info {
+    min-width: calc(100% - 110px);
+  }
+
+  .remove-image {
+    width: 100%;
+  }
+}

@@ -1,0 +1,266 @@
+/* =====================================================
+   PAGE
+===================================================== */
+
+.new-subcategory-page {
+    min-height: 100vh;
+    padding: 30px;
+    background: #f5f7fb;
+}
+
+.new-subcategory-container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.page-header {
+    margin-bottom: 25px;
+}
+
+.page-header h1 {
+    margin: 0;
+    font-size: 30px;
+    color: #172033;
+}
+
+.page-header p {
+    margin-top: 7px;
+    color: #667085;
+}
+
+
+/* =====================================================
+   FORM
+===================================================== */
+
+.subcategory-form {
+    width: 100%;
+}
+
+.form-section {
+    background: white;
+
+    border-radius: 14px;
+
+    padding: 25px;
+
+    margin-bottom: 20px;
+
+    box-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.form-section h2 {
+    margin-top: 0;
+
+    margin-bottom: 20px;
+
+    font-size: 19px;
+
+    color: #172033;
+}
+
+
+/* =====================================================
+   GRID
+===================================================== */
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        1fr 1fr;
+
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 7px;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+
+/* =====================================================
+   LABEL
+===================================================== */
+
+.form-group label {
+    font-size: 14px;
+
+    font-weight: 600;
+
+    color: #344054;
+}
+
+
+/* =====================================================
+   INPUT
+===================================================== */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    border: 1px solid #d0d5dd;
+
+    border-radius: 8px;
+
+    padding: 11px 12px;
+
+    font-size: 14px;
+
+    outline: none;
+
+    background: white;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+
+    border-color: #7c3aed;
+
+    box-shadow:
+        0 0 0 3px rgba(
+            124,
+            58,
+            237,
+            0.10
+        );
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+
+/* =====================================================
+   DESCRIPTION COUNTER
+===================================================== */
+
+.form-group small {
+    text-align: right;
+
+    color: #98a2b3;
+
+    font-size: 12px;
+}
+
+
+/* =====================================================
+   MESSAGES
+===================================================== */
+
+.success-message {
+
+    padding: 13px 16px;
+
+    margin-bottom: 18px;
+
+    border-radius: 8px;
+
+    background: #ecfdf3;
+
+    color: #027a48;
+}
+
+.error-message {
+
+    padding: 13px 16px;
+
+    margin-bottom: 18px;
+
+    border-radius: 8px;
+
+    background: #fef3f2;
+
+    color: #b42318;
+}
+
+
+/* =====================================================
+   ACTIONS
+===================================================== */
+
+.form-actions {
+
+    display: flex;
+
+    justify-content: flex-end;
+
+    margin-bottom: 30px;
+}
+
+.submit-button {
+
+    border: none;
+
+    background: #7c3aed;
+
+    color: white;
+
+    padding: 13px 28px;
+
+    border-radius: 8px;
+
+    font-size: 15px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.submit-button:hover {
+    background: #6d28d9;
+}
+
+.submit-button:disabled {
+
+    opacity: 0.6;
+
+    cursor: not-allowed;
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .new-subcategory-page {
+        padding: 15px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        justify-content: stretch;
+    }
+
+    .submit-button {
+        width: 100%;
+    }
+}

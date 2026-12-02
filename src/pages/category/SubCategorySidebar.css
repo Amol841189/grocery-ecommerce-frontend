@@ -1,0 +1,119 @@
+/* =====================================================
+   SUBCATEGORY SIDEBAR - DESKTOP
+===================================================== */
+
+.subcategory-sidebar {
+
+  position: sticky;
+
+  top: 80px;
+
+  width: 190px;
+
+  height: fit-content;
+
+  padding: 14px;
+
+  box-sizing: border-box;
+
+  background: #ffffff;
+
+  border: 1px solid #eeeeee;
+
+  border-radius: 10px;
+
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+
+/* =====================================================
+   TITLE
+===================================================== */
+
+.subcategory-sidebar h3 {
+
+  margin: 0 0 12px;
+
+  color: #222222;
+
+  font-size: 14px;
+
+  font-weight: 700;
+}
+
+
+/* =====================================================
+   ITEM
+===================================================== */
+
+.subcategory-item {
+
+  width: 100%;
+
+  display: block;
+
+  padding: 10px 12px;
+
+  margin-bottom: 4px;
+
+  border: none;
+
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: #555555;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.subcategory-item:hover {
+
+  background: #f1f7f3;
+
+  color: #0b7a3b;
+}
+
+
+/* =====================================================
+   ACTIVE
+===================================================== */
+
+.subcategory-item.active {
+
+  background: #e8f5ed;
+
+  color: #0b7a3b;
+
+  font-weight: 700;
+
+  border-left: 3px solid #0b7a3b;
+}
+
+/* =====================================================
+   MOBILE - HIDE DESKTOP SIDEBAR
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .subcategory-sidebar {
+    display: none;
+  }
+
+}

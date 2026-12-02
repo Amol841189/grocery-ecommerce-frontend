@@ -1,0 +1,190 @@
+/* =====================================================
+   COMPACT PROMO BANNER
+===================================================== */
+
+.promo-banner {
+  position: relative;
+
+  width: 100%;
+
+  min-height: 190px;
+
+  margin-top: 14px;
+
+  padding: 24px 32px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  box-sizing: border-box;
+
+  overflow: hidden;
+
+  border-radius: 12px;
+
+  background:
+    linear-gradient(
+      110deg,
+      #e9f8ef 0%,
+      #f4fbf6 55%,
+      #dff3e7 100%
+    );
+}
+
+
+/* CONTENT */
+
+.promo-content {
+  position: relative;
+
+  z-index: 3;
+
+  max-width: 480px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+
+/* BADGE */
+
+.promo-badge {
+  padding: 5px 9px;
+
+  margin-bottom: 8px;
+
+  border-radius: 20px;
+
+  background: #d5f1df;
+  color: #0b7a3b;
+
+  font-size: 9px;
+  font-weight: 800;
+
+  letter-spacing: 0.7px;
+}
+
+
+/* TITLE */
+
+.promo-content h1 {
+  margin: 0;
+
+  color: #173b27;
+
+  font-size: 28px;
+  font-weight: 800;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.7px;
+}
+
+
+/* DESCRIPTION */
+
+.promo-content p {
+  max-width: 380px;
+
+  margin: 8px 0 14px;
+
+  color: #617568;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+
+/* BUTTON */
+
+.promo-button {
+  height: 34px;
+
+  padding: 0 14px;
+
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  border: none;
+  border-radius: 6px;
+
+  background: #0b7a3b;
+  color: #ffffff;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* =====================================================
+   VISUAL
+===================================================== */
+
+.promo-visual {
+  position: relative;
+
+  width: 280px;
+  height: 180px;
+
+  flex-shrink: 0;
+}
+
+
+/* CIRCLES */
+
+.circle-one {
+  width: 190px;
+  height: 190px;
+
+  right: 25px;
+  top: -5px;
+}
+
+.circle-two {
+  width: 135px;
+  height: 135px;
+
+  right: 52px;
+  top: 25px;
+}
+
+
+/* BASKET */
+
+.promo-basket {
+  right: 45px;
+  top: 45px;
+
+  width: 155px;
+  height: 90px;
+
+  border-radius: 18px 18px 32px 32px;
+
+  font-size: 32px;
+}
+
+
+/* FLOATING CARD */
+
+.promo-floating-card {
+  right: 0;
+  bottom: 5px;
+
+  width: 120px;
+
+  padding: 8px 10px;
+}
+
+.promo-floating-card strong {
+  font-size: 9px;
+}
+
+.promo-floating-card span {
+  font-size: 7px;
+}

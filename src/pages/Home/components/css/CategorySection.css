@@ -1,0 +1,176 @@
+/* =====================================================
+   CATEGORY WRAPPER
+===================================================== */
+
+.category-wrapper {
+  position: relative;
+
+  width: 100%;
+}
+
+
+/* =====================================================
+   CATEGORY SCROLL
+===================================================== */
+
+.category-scroll {
+  width: 100%;
+
+  display: flex;
+  flex-wrap: nowrap;
+
+  gap: 24px;
+
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  padding: 5px 5px 14px;
+
+  box-sizing: border-box;
+
+  scroll-behavior: smooth;
+
+  scrollbar-width: none;
+
+  -webkit-overflow-scrolling: touch;
+}
+
+.category-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+
+/* =====================================================
+   CATEGORY ITEM
+===================================================== */
+
+.category-scroll .home-category {
+  flex: 0 0 130px;
+
+  min-width: 130px;
+}
+
+
+/* =====================================================
+   ARROWS
+===================================================== */
+
+.category-arrow {
+  position: absolute;
+
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid #eeeeee;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.97);
+
+  color: #222222;
+
+  font-size: 28px;
+
+  font-weight: 400;
+
+  line-height: 1;
+
+  cursor: pointer;
+
+  z-index: 10;
+
+  box-shadow:
+    0 4px 14px rgba(0, 0, 0, 0.15);
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+
+/* =====================================================
+   LEFT
+===================================================== */
+
+.category-arrow-left {
+  left: 4px;
+}
+
+
+/* =====================================================
+   RIGHT
+===================================================== */
+
+.category-arrow-right {
+  right: 4px;
+}
+
+
+/* =====================================================
+   HOVER
+===================================================== */
+
+.category-arrow:hover {
+  transform:
+    translateY(-50%)
+    scale(1.08);
+
+  box-shadow:
+    0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =====================================================
+   ACTIVE
+===================================================== */
+
+.category-arrow:active {
+  transform:
+    translateY(-50%)
+    scale(0.94);
+}
+
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+  .category-scroll {
+    gap: 16px;
+
+    padding-right: 5px;
+  }
+
+  .category-scroll .home-category {
+    flex: 0 0 100px;
+
+    min-width: 100px;
+  }
+
+  .category-arrow {
+    width: 34px;
+    height: 34px;
+
+    font-size: 22px;
+  }
+
+  .category-arrow-left {
+    left: 2px;
+  }
+
+  .category-arrow-right {
+    right: 2px;
+  }
+
+}
